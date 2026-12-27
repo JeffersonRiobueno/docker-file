@@ -1,9 +1,10 @@
 # ============================================
 #   DOCKERFILE OPTIMIZADO - WORDPRESS PHP 8.4
 # ============================================
-# 8.4.27 corrige CVE-2026-109618 y CVE-2026-109619 (RCE, php.net 2026-10-21).
+# 8.4.29 (php.net 2026-12-17) corrige, entre otras, CVE-2026-151113, CVE-2026-150630 (mod_php),
+# CVE-2026-151070 (SQLi mysqlnd) y CVE-2026-128988 (inyeccion de comandos).
 # No bajar de esta version. Construir con: docker build --pull
-FROM php:8.4.27-apache
+FROM php:8.4.29-apache
 
 # -------------------------------------------------
 # 1. Dependencias de runtime, compilación de extensiones PHP y limpieza
