@@ -86,6 +86,16 @@ RUN { \
     } > /usr/local/etc/php/conf.d/error-logging.ini
 
 # -------------------------------------------------
+# Limites de PHP para WordPress/WooCommerce (el valor por defecto de 128M no alcanza)
+# -------------------------------------------------
+RUN { \
+    echo 'memory_limit = 256M'; \
+    echo 'upload_max_filesize = 64M'; \
+    echo 'post_max_size = 64M'; \
+    echo 'max_execution_time = 120'; \
+    } > /usr/local/etc/php/conf.d/wordpress-limits.ini
+
+# -------------------------------------------------
 # 5. Habilitar módulos de Apache y optimizar headers
 # -------------------------------------------------
 RUN set -eux; \
