@@ -65,7 +65,7 @@ RUN set -eux; \
 RUN { \
     echo 'opcache.enable=1'; \
     echo 'opcache.memory_consumption=512'; \
-    echo 'opcache.interned_strings_buffer=16'; \
+    echo 'opcache.interned_strings_buffer=32'; \
     echo 'opcache.max_accelerated_files=10000'; \
     echo 'opcache.validate_timestamps=1'; \
     echo 'opcache.revalidate_freq=2'; \
@@ -93,6 +93,7 @@ RUN { \
     echo 'upload_max_filesize = 64M'; \
     echo 'post_max_size = 64M'; \
     echo 'max_execution_time = 120'; \
+    echo 'max_input_vars = 3000'; \
     } > /usr/local/etc/php/conf.d/wordpress-limits.ini
 
 # -------------------------------------------------
